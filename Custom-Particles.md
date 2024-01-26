@@ -22,3 +22,25 @@ The root object.
 ├─ type: The particle type. Currently always "single".
 └─ value: A resource location referencing the texture to use.
 ```
+
+## Example
+Assume we have a texture called `example_texture.png` that we want to use with the VFX Generator.\
+First, the texture should be placed in the `data/<namespace>/vfxgenerator/particle/textures/` folder.\
+For this example we will use the `example` namespace, so the path will become `data/example/vfxgenerator/particle/textures/example_particle.png`.\
+Second we need to define the particle, for that we will create a file called `example_particle.json` in the `data/example/vfxgenerator/particle/` folder.\
+The file should look like this:
+```json
+{
+  "type": "single",
+  "value": "example:example_texture"
+}
+```
+Lastly we need to make the particle available for use. For that we will create the `data/example/vfxgenerator/particle.json` file.\
+It should look like this:
+```json
+{
+  "values": [
+    "example:example_particle"
+  ]
+}
+```
